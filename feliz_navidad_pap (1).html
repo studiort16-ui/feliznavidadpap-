@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Viejo • Para mi padre</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Great Vibes, Playfair Display y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pino: {
+                            DEFAULT: '#0b2b26',
+                            light: '#123c34',
+                            dark: '#071d19'
+                        },
+                        vino: {
+                            DEFAULT: '#7b1124',
+                            light: '#961930',
+                            dark: '#520a17'
+                        },
+                        dorado: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3d27a',
+                            soft: '#c9a959'
+                        },
+                        crema: {
+                            DEFAULT: '#fdf8ef',
+                            dark: '#f2e8d5'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b2b26;
+            color: #fdf8ef;
+            overflow-x: hidden;
+        }
+
+        /* Fondo navideño cálido y profundo */
+        .bg-navidad {
+            background: radial-gradient(circle at 50% 0%, #123c34 0%, #0b2b26 48%, #071d19 100%);
+        }
+
+        /* Luces navideñas delicadas en la parte superior */
+        .guirnalda-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: hidden;
+            height: 36px;
+        }
+
+        .cable {
+            position: absolute;
+            top: 0;
+            left: -2%;
+            width: 104%;
+            height: 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 50%;
+        }
+
+        .guirnalda {
+            display: flex;
+            justify-content: space-around;
+            padding: 0 12px;
+            margin-top: 8px;
+        }
+
+        .foco {
+            position: relative;
+            width: 8px;
+            height: 13px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            background: #f3d27a;
+            box-shadow: 0 0 14px 3px rgba(243, 210, 122, 0.75);
+            animation: titilar 2.8s infinite ease-in-out;
+        }
+
+        .foco::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background: #1d2d29;
+            border-radius: 1px;
+        }
+
+        .foco:nth-child(2n) {
+            background: #d4af37;
+            box-shadow: 0 0 12px 3px rgba(212, 175, 55, 0.65);
+            animation-duration: 3.4s;
+            animation-delay: 0.6s;
+        }
+
+        .foco:nth-child(3n) {
+            background: #b92b43;
+            box-shadow: 0 0 12px 3px rgba(185, 43, 67, 0.65);
+            animation-duration: 3.1s;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes titilar {
+            0%, 100% { opacity: 0.45; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Fade-in suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marco Polaroid / Dorado elegante */
+        .marco-dorado {
+            background: #fdf8ef;
+            padding: 14px 14px 26px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #d4af37;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.45),
+                0 0 0 4px rgba(11, 43, 38, 0.8),
+                0 0 0 5.5px rgba(212, 175, 55, 0.45);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .marco-dorado:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            box-shadow:
+                0 24px 50px rgba(0, 0, 0, 0.55),
+                0 0 28px rgba(212, 175, 55, 0.35),
+                0 0 0 4px rgba(11, 43, 38, 0.8),
+                0 0 0 5.5px rgba(243, 210, 122, 0.7);
+        }
+
+        /* Canvas de nieve y confeti */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Botón dorado champagne */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3d27a 50%, #c9a959 100%);
+            background-size: 200% auto;
+            color: #071d19;
+            transition: all 0.4s ease;
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Papel pergamino crema sutil para la carta */
+        .carta-pergamino {
+            background-color: #fdf8ef;
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.14) 0.75px, transparent 0.75px),
+                linear-gradient(180deg, #fdf8ef 0%, #f8f0e0 100%);
+            background-size: 18px 18px, 100% 100%;
+        }
+    </style>
+</head>
+<body class="bg-navidad font-sans antialiased selection:bg-dorado selection:text-pino-dark">
+
+    <!-- Luces navideñas delicadas en la parte superior -->
+    <div class="guirnalda-wrap" aria-hidden="true">
+        <div class="cable"></div>
+        <div class="guirnalda">
+            <div class="foco"></div>
+            <div class="foco hidden sm:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden md:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden sm:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden lg:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden sm:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden md:block"></div>
+            <div class="foco"></div>
+            <div class="foco hidden sm:block"></div>
+            <div class="foco"></div>
+        </div>
+    </div>
+
+    <!-- Canvas de nieve mágica -->
+    <canvas id="snow-canvas"></canvas>
+    <!-- Canvas de confeti y estrellitas doradas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Botón flotante para activar/pausar la nieve -->
+    <button id="toggle-snow"
+            class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-pino-dark/85 border border-dorado/45 text-crema text-xs sm:text-sm font-medium backdrop-blur-md shadow-xl hover:bg-pino-light hover:border-dorado transition-all cursor-pointer"
+            title="Activar o pausar la nieve">
+        <i data-lucide="snowflake" class="w-4 h-4 text-dorado-light"></i>
+        <span id="snow-status-text">Pausar nieve</span>
+    </button>
+
+    <main class="relative z-30">
+
+        <!-- 1. PORTADA (HERO) -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 relative">
+            <div class="max-w-3xl mx-auto space-y-6 reveal active">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-vino/75 border border-dorado/50 text-dorado-light text-[11px] sm:text-xs tracking-[0.22em] uppercase shadow-lg">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Para mi viejo • Navidad</span>
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                </div>
+
+                <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-dorado-light leading-none drop-shadow-lg py-2">
+                    Feliz Navidad, Viejo
+                </h1>
+
+                <p class="font-serif text-xl sm:text-2xl md:text-3xl text-crema/95 italic leading-snug max-w-2xl mx-auto">
+                    “Aunque la distancia nos separe hoy, siempre estás presente en mi corazón”
+                </p>
+
+                <div class="flex items-center justify-center gap-3 py-1">
+                    <span class="w-12 h-px bg-dorado/50"></span>
+                    <i data-lucide="star" class="w-4 h-4 text-dorado fill-dorado"></i>
+                    <span class="w-12 h-px bg-dorado/50"></span>
+                </div>
+
+                <p class="text-crema/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed font-light">
+                    No importa cuántos kilómetros nos separen esta noche. Este rincón es para recordarte cuánto te admiro, cuánto te extraño y lo agradecido que estoy por tener un padre como tú.
+                </p>
+
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#galeria" class="btn-gold px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-xl flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4 fill-pino-dark"></i>
+                        <span>Ver fotos y carta</span>
+                    </a>
+                    <a href="#sorpresa" class="px-8 py-3.5 rounded-full font-medium text-sm sm:text-base border border-dorado/60 text-dorado-light hover:bg-dorado/10 transition-all flex items-center gap-2">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>Ir a tu regalo</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="#galeria" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-dorado/75 hover:text-dorado-light animate-bounce transition-colors" aria-label="Bajar a las fotos">
+                <i data-lucide="chevron-down" class="w-7 h-7"></i>
+            </a>
+        </section>
+
+        <!-- 2. GALERÍA DE 2 FOTOS (SOLO DE ÉL) -->
+        <section id="galeria" class="py-20 px-6 max-w-5xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <span class="text-dorado text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold">Mi ejemplo y mi orgullo</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-crema font-bold mt-2"> mi viejo querido</h2>
+                <div class="w-24 h-0.5 bg-dorado/60 mx-auto mt-4"></div>
+                <p class="text-crema/75 text-sm sm:text-base mt-4 max-w-xl mx-auto font-light">
+                    Dos recuerdos que guardo siempre conmigo y que me recuerdan tu alegría, tu fuerza y tu gran corazón.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start justify-items-center">
+
+                <!-- FOTO 1 DE TU PAPÁ -->
+                <div class="marco-dorado w-full max-w-sm md:-rotate-2 reveal">
+                    <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-gradient-to-b from-pino to-pino-dark border border-dorado/50 group">
+                        <img src="WhatsApp Image 2026-12-24 at 3.05.17 PM (1).jpeg"
+                             alt="Mi papá con los brazos abiertos sonriendo"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x750/0b2b26/f3d27a?text=Foto+1+de+Papa';"
+                             class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    </div>
+
+                    <div class="pt-4 text-center px-2">
+                        <p class="font-serif text-pino-dark text-lg font-semibold italic leading-snug">
+                            Siempre con los brazos abiertos y esa alegría que me ilumina
+                        </p>
+                        <span class="block w-10 h-px bg-dorado/70 mx-auto my-2"></span>
+                        <p class="text-[11px] uppercase tracking-widest text-pino-light/75 font-medium"> Mi viejo querido</p>
+                    </div>
+                </div>
+
+                <!-- FOTO 2 DE TU PAPÁ -->
+                <div class="marco-dorado w-full max-w-sm md:rotate-2 reveal" style="transition-delay: 150ms;">
+                    <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-gradient-to-b from-vino to-vino-dark border border-dorado/50 group">
+                        <img src="WhatsApp Image 2026-12-24 at 3.05.17 PM.jpeg"
+                             alt="Mi papá en su moto con el pulgar arriba"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x750/520a17/f3d27a?text=Foto+2+de+Papa';"
+                             class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                    </div>
+
+                    <div class="pt-4 text-center px-2">
+                        <p class="font-serif text-pino-dark text-lg font-semibold italic leading-snug">
+                            Un hombre fuerte, trabajador y siempre con el pulgar arriba
+                        </p>
+                        <span class="block w-10 h-px bg-dorado/70 mx-auto my-2"></span>
+                        <p class="text-[11px] uppercase tracking-widest text-vino/80 font-medium"> Mi viejo</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. CARRUSEL DINÁMICO DE FRASES BONITAS PARA MI VIEJO -->
+        <section id="frases" class="py-20 px-6 bg-pino-dark/55 border-y border-dorado/20 relative">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <span class="text-dorado text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold">Palabras desde el alma</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-crema font-bold mt-2">Frases para mi viejo</h2>
+                <div class="w-24 h-0.5 bg-dorado/60 mx-auto mt-4 mb-12"></div>
+
+                <div class="relative bg-pino-light/40 border border-dorado/35 rounded-2xl p-8 sm:p-14 shadow-2xl backdrop-blur-sm min-h-[270px] flex flex-col justify-center">
+                    <i data-lucide="quote" class="w-10 h-10 text-dorado/35 mx-auto mb-5"></i>
+
+                    <p id="frase-texto" class="font-serif text-xl sm:text-3xl text-crema leading-relaxed italic transition-opacity duration-500">
+                        “La distancia es solo un número cuando el amor, el respeto y la gratitud hacia un padre son tan grandes como los que siento por ti.”
+                    </p>
+
+                    <p id="frase-etiqueta" class="text-dorado-light text-xs sm:text-sm uppercase tracking-[0.18em] mt-6 font-medium transition-opacity duration-500">
+                        — No importa la distancia
+                    </p>
+
+                    <div class="flex items-center justify-center gap-6 mt-10">
+                        <button onclick="prevFrase()" class="p-3 rounded-full bg-pino-dark/80 border border-dorado/40 text-dorado-light hover:bg-dorado hover:text-pino-dark transition-all cursor-pointer" aria-label="Frase anterior">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+
+                        <div id="frase-dots" class="flex items-center gap-2"></div>
+
+                        <button onclick="nextFrase()" class="p-3 rounded-full bg-pino-dark/80 border border-dorado/40 text-dorado-light hover:bg-dorado hover:text-pino-dark transition-all cursor-pointer" aria-label="Siguiente frase">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CARTA DE AGRADECIMIENTO -->
+        <section id="carta" class="py-24 px-6 max-w-3xl mx-auto">
+            <div class="carta-pergamino text-pino-dark rounded-xl shadow-2xl p-8 sm:p-14 border-2 border-dorado relative reveal">
+                <!-- Sello rojo vino con corazón dorado -->
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-vino border-2 border-dorado flex items-center justify-center shadow-lg">
+                    <i data-lucide="heart" class="w-5 h-5 text-dorado-light fill-dorado-light"></i>
+                </div>
+
+                <div class="text-right text-xs sm:text-sm text-pino-light/70 italic mb-5 font-serif">
+                    Navidad, 2026
+                </div>
+
+                <h3 class="font-script text-4xl sm:text-5xl text-vino mb-6">
+                    Querido papá,
+                </h3>
+
+                <div class="space-y-4 text-sm sm:text-base leading-relaxed text-pino-dark/90 font-normal">
+                    <p>
+                        Hoy, en una fecha que nos invita a estar cerca de quienes más queremos, quiero que sepas que aunque no estemos en el mismo lugar esta noche, mi corazón está ahí contigo.
+                    </p>
+                    <p>
+                        Quiero darte las <strong>gracias por todo lo que has hecho por mí</strong>: por cada sacrificio silencioso, por el cansancio que muchas veces escondiste detrás de una sonrisa, por tus consejos sinceros y por estar siempre ahí cuando más te necesité.
+                    </p>
+                    <p>
+                        Tu apoyo incondicional y tu ejemplo de vida son el regalo más grande que me ha dado Dios. Todo lo bueno que soy hoy lleva tu huella, y no hay distancia capaz de cambiar el orgullo inmenso que siento de ser tu hijo/a.
+                    </p>
+                    <p>
+                        Te deseo una <strong>Feliz Navidad</strong> llena de paz, salud y bendiciones. Brindo desde lejos por ti y por el día en que volvamos a darnos ese abrazo fuerte que tanto nos debemos.
+                    </p>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-dorado/45 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="font-script text-3xl text-vino">Con todo mi amor y gratitud,</p>
+                        <p class="text-xs sm:text-sm text-pino-light font-medium mt-1">Tu hijo/a que te ama y te extraña siempre</p>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-dorado-soft font-semibold">Para mi viejo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SORPRESA INTERACTIVA FINAL -->
+        <section id="sorpresa" class="py-16 pb-28 px-6 text-center">
+            <div class="max-w-xl mx-auto bg-vino-dark/45 border border-dorado/40 rounded-2xl p-8 sm:p-12 shadow-2xl backdrop-blur-sm reveal">
+                <i data-lucide="gift" class="w-10 h-10 text-dorado-light mx-auto mb-4"></i>
+                <h2 class="font-serif text-2xl sm:text-4xl text-crema font-bold mb-3">
+                    Tengo algo más para ti
+                </h2>
+                <p class="text-crema/80 text-sm sm:text-base mb-8 font-light">
+                    Como hoy no puedo entregártelo en tus manos, te dejo este pequeño detalle lleno de cariño.
+                </p>
+                <button onclick="openGiftModal()"
+                        class="btn-gold px-8 py-4 rounded-full font-semibold text-sm sm:text-base shadow-xl inline-flex items-center gap-2 cursor-pointer">
+                    <span>Abre tu regalo de Navidad 🎁</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="py-9 px-6 text-center border-t border-dorado/20 bg-pino-dark/85">
+            <p class="font-serif text-base sm:text-lg text-dorado-light italic">
+                “Feliz Navidad, Viejo • Siempre en mi corazón”
+            </p>
+            <p class="text-xs text-crema/50 mt-2">
+                Hecho con todo mi amor y agradecimiento.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE REGALO ESPECIAL -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-pino border-2 border-dorado rounded-2xl max-w-md w-full p-8 sm:p-10 text-center relative shadow-2xl">
+            <button onclick="closeGiftModal()" class="absolute top-4 right-4 text-dorado-light/70 hover:text-dorado transition-colors cursor-pointer" aria-label="Cerrar">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-full bg-vino border-2 border-dorado flex items-center justify-center mx-auto mb-5 shadow-lg animate-pulse">
+                <i data-lucide="heart" class="w-8 h-8 text-dorado-light fill-dorado-light"></i>
+            </div>
+
+            <h3 class="font-script text-4xl sm:text-5xl text-dorado-light mb-3">
+                ¡Feliz Navidad, Papá!
+            </h3>
+
+            <p class="text-crema/90 text-sm sm:text-base leading-relaxed mb-7">
+                Aquí va un <strong>abrazo enorme a la distancia</strong>, de esos que aprietan fuerte y duran mucho. Gracias por ser el mejor viejo del mundo. Te quiero con toda mi alma y espero pronto volver a estar a tu lado.
+            </p>
+
+            <button onclick="closeGiftModal()" class="btn-gold px-8 py-3 rounded-full font-semibold text-sm shadow-lg cursor-pointer">
+                Guardar este abrazo ❤️
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Carrusel dinámico de 6 frases emotivas para mi viejo
+        const frases = [
+            {
+                texto: "“La distancia es solo un número cuando el amor, el respeto y la gratitud hacia un padre son tan grandes como los que siento por ti.”",
+                etiqueta: "— No importa la distancia"
+            },
+            {
+                texto: "“Gracias, viejo, por cada esfuerzo en silencio y por cada sacrificio que hiciste para que a mí nunca me faltara nada.”",
+                etiqueta: "— Tu esfuerzo vale oro"
+            },
+            {
+                texto: "“Tus consejos siguen siendo la brújula que guía mis pasos cada día, incluso cuando estás a miles de kilómetros.”",
+                etiqueta: "— Sabiduría de padre"
+            },
+            {
+                texto: "“No hay mayor orgullo en mi vida que poder decir con el corazón lleno que soy hijo/a de un hombre tan grande como tú.”",
+                etiqueta: "— Mi mayor orgullo"
+            },
+            {
+                texto: "“Aunque hoy no podamos brindar juntos en la misma mesa, mi corazón levanta la copa por tu salud y tu felicidad.”",
+                etiqueta: "— Salud, papá"
+            },
+            {
+                texto: "“Los kilómetros separan los cuerpos, pero jamás podrán separar el lazo eterno que nos une. ¡Feliz Navidad, papá!”",
+                etiqueta: "— Siempre unidos"
+            }
+        ];
+
+        let currentFrase = 0;
+        const textoEl = document.getElementById('frase-texto');
+        const etiquetaEl = document.getElementById('frase-etiqueta');
+        const dotsContainer = document.getElementById('frase-dots');
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            frases.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${idx === currentFrase ? 'w-7 bg-dorado-light' : 'w-2.5 bg-dorado/30 hover:bg-dorado/60'}`;
+                dot.setAttribute('aria-label', `Ir a la frase ${idx + 1}`);
+                dot.onclick = () => goToFrase(idx);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateFrase() {
+            textoEl.style.opacity = 0;
+            etiquetaEl.style.opacity = 0;
+            setTimeout(() => {
+                textoEl.textContent = frases[currentFrase].texto;
+                etiquetaEl.textContent = frases[currentFrase].etiqueta;
+                textoEl.style.opacity = 1;
+                etiquetaEl.style.opacity = 1;
+                renderDots();
+            }, 280);
+        }
+
+        function nextFrase() {
+            currentFrase = (currentFrase + 1) % frases.length;
+            updateFrase();
+        }
+
+        function prevFrase() {
+            currentFrase = (currentFrase - 1 + frases.length) % frases.length;
+            updateFrase();
+        }
+
+        function goToFrase(idx) {
+            currentFrase = idx;
+            updateFrase();
+        }
+
+        renderDots();
+        setInterval(nextFrase, 6500);
+
+        // 3. Animación fade-in al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 4. Nieve mágica cayendo sutilmente en canvas
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowActive = true;
+        let snowflakes = [];
+
+        function resizeSnow() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnow);
+        resizeSnow();
+
+        for (let i = 0; i < 65; i++) {
+            snowflakes.push({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.2 + 0.9,
+                speed: Math.random() * 0.95 + 0.35,
+                drift: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            if (snowActive) {
+                snowflakes.forEach(f => {
+                    snowCtx.beginPath();
+                    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(253, 248, 239, ${f.opacity})`;
+                    snowCtx.fill();
+
+                    f.y += f.speed;
+                    f.x += f.drift;
+
+                    if (f.y > snowCanvas.height) {
+                        f.y = -5;
+                        f.x = Math.random() * snowCanvas.width;
+                    }
+                    if (f.x > snowCanvas.width) f.x = 0;
+                    if (f.x < 0) f.x = snowCanvas.width;
+                });
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        document.getElementById('toggle-snow').addEventListener('click', () => {
+            snowActive = !snowActive;
+            document.getElementById('snow-status-text').textContent = snowActive ? 'Pausar nieve' : 'Activar nieve';
+        });
+
+        // 5. Modal de regalo y lluvia de confeti dorado + estrellitas
+        const modal = document.getElementById('gift-modal');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius, color) {
+            let rot = Math.PI / 2 * 3;
+            let step = Math.PI / spikes;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                rot += step;
+                ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        function launchConfetti() {
+            const colors = ['#d4af37', '#f3d27a', '#c9a959', '#fdf8ef', '#b92b43'];
+            for (let i = 0; i < 95; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.75) * 14,
+                    size: Math.random() * 6 + 3.5,
+                    isStar: Math.random() > 0.45,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1,
+                    decay: Math.random() * 0.012 + 0.007
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.life -= p.decay;
+                confettiCtx.globalAlpha = Math.max(p.life, 0);
+                if (p.isStar) {
+                    drawStar(confettiCtx, p.x, p.y, 4, p.size, p.size * 0.42, p.color);
+                } else {
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.beginPath();
+                    confettiCtx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+                    confettiCtx.fill();
+                }
+            });
+            confettiCtx.globalAlpha = 1;
+            if (particles.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        function openGiftModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            launchConfetti();
+        }
+
+        function closeGiftModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeGiftModal();
+        });
+    </script>
+</body>
+</html>
